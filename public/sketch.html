@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sketch Pad - Game Kainaat</title>
+    <link rel="stylesheet" href="games.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <nav class="game-nav">
+        <a href="index.html">← Back to Game Kainaat</a>
+        <div>
+          <p class="game-brand">Kainaat's Sketch</p>
+        </div>
+      </nav>
+      <section class="game-panel">
+        <div class="control-row">
+          <button id="crayon" class="button tool-button selected" type="button" aria-label="Crayon" title="Crayon">
+            <span class="tool-icon" aria-hidden="true">🖍️</span>
+          </button>
+          <button id="marker" class="button secondary tool-button" type="button" aria-label="Marker" title="Marker">
+            <span class="tool-icon" aria-hidden="true">🖊️</span>
+          </button>
+          <button id="pencil" class="button secondary tool-button" type="button" aria-label="Pencil" title="Pencil">
+            <span class="tool-icon" aria-hidden="true">✏️</span>
+          </button>
+          <button id="eraser" class="button secondary tool-button" type="button" aria-label="Eraser" title="Eraser">
+            <span class="tool-icon" aria-hidden="true">🧽</span>
+          </button>
+          <label for="color">Color</label>
+          <input id="color" type="color" value="#6853d8" />
+          <label for="size">Size</label>
+          <input id="size" type="range" min="2" max="32" value="8" />
+          <button id="undo" class="button secondary" type="button">Undo</button>
+          <button id="clear" class="button secondary" type="button">Clear</button>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="sketch" width="900" height="540"></canvas>
+        </div>
+      </section>
+    </main>
+    <script src="season.js"></script>
+    <script src="sketch.js"></script>
+  </body>
+</html>

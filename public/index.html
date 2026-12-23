@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0ff" />
+    <title>Game Kainaat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="start-screen" class="screen start-screen">
+        <div class="hero">
+          <p class="game-brand">Game Kainaat</p>
+          <div class="game-library">
+            <div class="game-grid">
+              <article class="game-choice">
+                <button
+                  class="game-block"
+                  type="button"
+                  aria-pressed="false"
+                  data-description="Match every letter with its animal pair."
+                  data-link="game.html"
+                >
+                  <span class="game-block-icon" aria-hidden="true">🦁</span>
+                  <strong>Matching Cards</strong>
+                </button>
+              </article>
+              <article class="game-choice">
+                <button
+                  class="game-block"
+                  type="button"
+                  aria-pressed="false"
+                  data-description="Play against the computer or a second player."
+                  data-link="tic-tac-toe.html"
+                >
+                  <span class="game-block-icon" aria-hidden="true">⭕</span>
+                  <strong>Tic Tac Toe</strong>
+                </button>
+              </article>
+              <article class="game-choice">
+                <button
+                  class="game-block"
+                  type="button"
+                  aria-pressed="false"
+                  data-description="Draw with crayon, marker, pencil, and eraser."
+                  data-link="sketch.html"
+                >
+                  <span class="game-block-icon" aria-hidden="true">🎨</span>
+                  <strong>Sketch Pad</strong>
+                </button>
+              </article>
+              <article class="game-choice">
+                <button
+                  class="game-block"
+                  type="button"
+                  aria-pressed="false"
+                  data-description="Jump for fruit, avoid fast food, and score points."
+                  data-link="k-eat.html"
+                >
+                  <span class="game-block-icon" aria-hidden="true">🦖</span>
+                  <strong>K Eat</strong>
+                </button>
+              </article>
+            </div>
+            <div id="selected-game-description" class="game-description" hidden>
+              <p id="selected-game-text"></p>
+            </div>
+          </div>
+        </div>
+
+        <form id="start-form" class="setup-card">
+          <div class="field-group setup-field">
+            <label for="name-input">Name</label>
+            <input
+              id="name-input"
+              type="text"
+              maxlength="24"
+              value="KAINAAT PASRIJA"
+              autocomplete="off"
+            />
+            <p id="name-error" class="error" role="alert"></p>
+          </div>
+
+          <fieldset id="player-mode-field" class="field-group player-mode-field">
+            <legend>Players</legend>
+            <div class="mode-options">
+              <label>
+                <input type="radio" name="players" value="1" checked />
+                <span>1 Player</span>
+              </label>
+              <label>
+                <input type="radio" name="players" value="2" />
+                <span>2 Players</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset id="difficulty-field" class="field-group difficulty-field" hidden>
+            <legend>Difficulty</legend>
+            <div class="mode-options">
+              <label>
+                <input type="radio" name="difficulty" value="easy" />
+                <span>Easy</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="medium" checked />
+                <span>Medium</span>
+              </label>
+              <label>
+                <input type="radio" name="difficulty" value="hard" />
+                <span>Hard</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div id="player2-fields" class="player-fields" hidden>
+            <div class="field-group setup-field">
+              <label for="player1-preview">Player 1 name</label>
+              <input
+                id="player1-preview"
+                type="text"
+                value="KAINAAT PASRIJA"
+                readonly
+              />
+            </div>
+            <div class="field-group setup-field">
+              <label for="player2-name">Player 2 name</label>
+              <input
+                id="player2-name"
+                type="text"
+                maxlength="24"
+                placeholder="Enter Player 2 name"
+                autocomplete="off"
+              />
+              <p id="player2-error" class="error" role="alert"></p>
+            </div>
+          </div>
+
+          <fieldset class="field-group palette-field">
+            <legend>Color</legend>
+            <div id="palette" class="palette" aria-label="Color palette">
+              <label>
+                <input type="radio" name="background" value="lavender" checked />
+                <span class="swatch lavender" title="Lavender"></span>
+              </label>
+              <label>
+                <input type="radio" name="background" value="peach" />
+                <span class="swatch peach" title="Peach"></span>
+              </label>
+              <label>
+                <input type="radio" name="background" value="mint" />
+                <span class="swatch mint" title="Mint"></span>
+              </label>
+              <label>
+                <input type="radio" name="background" value="sky" />
+                <span class="swatch sky" title="Sky"></span>
+              </label>
+              <label>
+                <input type="radio" name="background" value="rose" />
+                <span class="swatch rose" title="Rose"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group season-field">
+            <legend>Season</legend>
+            <div class="season-options">
+              <label>
+                <input type="radio" name="season" value="winter" checked />
+                <span>❄️ Winter - Christmas</span>
+              </label>
+              <label>
+                <input type="radio" name="season" value="spring" />
+                <span>🌸 Spring - Easter</span>
+              </label>
+              <label>
+                <input type="radio" name="season" value="summer" />
+                <span>☀️ Summer - Canada Day</span>
+              </label>
+              <label>
+                <input type="radio" name="season" value="autumn" />
+                <span>🎃 Autumn - Halloween</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <button class="primary-button" type="submit">
+            <span>Play Game</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+
+    <script src="game.js?v=20261223"></script>
+  </body>
+</html>

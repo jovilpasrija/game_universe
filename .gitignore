@@ -1,0 +1,3 @@
+__pycache__/
+*.py[cod]
+.matching_cards_server_*.pid

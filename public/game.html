@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0ff" />
+    <title>Game Kainaat - Game</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-game-page="matching-cards">
+    <main class="app-shell">
+      <section id="game-screen" class="screen game-screen">
+        <header class="game-header">
+          <div>
+            <p class="game-brand">Game Kainaat</p>
+            <p class="eyebrow">LETTER ANIMAL MATCH</p>
+            <h1 id="game-title">KAINAAT PASRIJA</h1>
+          </div>
+          <div class="game-header-actions">
+            <a class="secondary-button" href="index.html">
+              ← Back to Game Kainaat
+            </a>
+            <button id="new-game-button" class="secondary-button" type="button">
+              New game
+            </button>
+          </div>
+        </header>
+
+        <div class="stats" aria-label="Game stats">
+          <div><span>Moves</span><strong id="moves">0</strong></div>
+          <div><span>Pairs</span><strong id="pairs">0 / 0</strong></div>
+          <div id="player1-time-stat">
+            <span id="player1-time-label">Time</span>
+            <strong id="timer">0:00</strong>
+          </div>
+          <div id="player2-time-stat" hidden>
+            <span id="player2-time-label">Player 2 time</span>
+            <strong id="timer2">0:00</strong>
+          </div>
+        </div>
+
+        <div id="turn-indicator" class="turn-indicator" hidden></div>
+
+        <div id="game-board" class="game-board" aria-label="Matching cards"></div>
+
+        <div id="win-message" class="win-message" role="status" hidden>
+          <span aria-hidden="true">🎉</span>
+          <div>
+            <strong>All pairs found!</strong>
+            <p id="win-summary"></p>
+          </div>
+          <button id="play-again-button" class="primary-button" type="button">
+            Play again
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    <div id="side-confetti-layer" class="confetti-layer side-confetti-layer" aria-hidden="true"></div>
+    <script src="season.js?v=20261223"></script>
+    <script src="game.js?v=20261223"></script>
+  </body>
+</html>

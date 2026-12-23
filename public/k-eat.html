@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>K Eat - Game Kainaat</title>
+    <link rel="stylesheet" href="games.css" />
+  </head>
+  <body>
+    <main class="game-page">
+      <nav class="game-nav">
+        <a href="index.html">← Back to Game Kainaat</a>
+        <h1>K Eat</h1>
+      </nav>
+      <section class="game-panel">
+        <div class="control-row">
+          <button id="start" class="button" type="button">Start / Restart</button>
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <p id="k-score" class="status">Score: 0</p>
+        </div>
+        <p class="status">Press Space, ↑, or tap the game to jump and eat fruit.</p>
+        <div class="canvas-wrap">
+          <canvas id="k-eat-canvas" width="900" height="420"></canvas>
+        </div>
+      </section>
+    </main>
+    <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+    <script src="season.js"></script>
+    <script src="k-eat.js"></script>
+  </body>
+</html>
