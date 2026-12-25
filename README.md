@@ -20,6 +20,16 @@ The portal also offers selectable seasons and background colors.
 
 No third-party Python packages or Node.js packages are required.
 
+## Publish with GitHub Pages
+
+The site is static and is published directly from the `public/` directory.
+The GitHub Actions workflow in `.github/workflows/deploy-pages.yml` deploys it
+when changes are pushed to `main` (or when run manually).
+
+In the repository settings, open **Pages** and set the build and deployment
+source to **GitHub Actions**. After the workflow completes, GitHub Pages will
+show the published site URL in that settings page and in the workflow run.
+
 ## Start the server
 
 From the project directory, run:
