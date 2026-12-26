@@ -90,5 +90,6 @@ draw on the canvas.
 
 ### K Eat
 
-Choose Easy, Medium, or Hard difficulty. Press `Space`, `↑`, or tap the game
-area to jump. Fruit and vegetables add points; fast food subtracts points.
+Choose Easy, Medium, or Hard difficulty, and turn on Fast mode for 1.5× game
+speed. Press `Space`, `↑`, or tap the game area to jump. Fruit and vegetables
+add points; fast food subtracts points.

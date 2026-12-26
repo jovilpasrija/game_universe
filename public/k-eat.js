@@ -3,9 +3,11 @@ const context = canvas.getContext("2d");
 const scoreElement = document.querySelector("#k-score");
 const startButton = document.querySelector("#start");
 const difficultyElement = document.querySelector("#difficulty");
+const fastModeElement = document.querySelector("#fast-mode");
 const confettiLayer = document.querySelector("#confetti-layer");
 
 const ground = 340;
+const fastModeMultiplier = 1.5;
 let running = false;
 let score = 0;
 let speed = 6;
@@ -71,13 +73,14 @@ function loop(time) {
   if (!running) return;
   const delta = Math.min((time - lastTime) / 16.67, 2);
   lastTime = time;
-  frame += delta;
-  update(delta);
+  const speedMultiplier = fastModeElement.checked ? fastModeMultiplier : 1;
+  frame += delta * speedMultiplier;
+  update(delta, speedMultiplier);
   draw();
   requestAnimationFrame(loop);
 }
 
-function update(delta) {
+function update(delta, speedMultiplier) {
   dino.velocity += 0.85 * delta;
   dino.y += dino.velocity * delta;
   if (dino.y > ground - dino.height) {
@@ -111,7 +114,7 @@ function update(delta) {
     frame = 0;
   }
 
-  if (Math.random() < settings.obstacleChance * delta) {
+  if (Math.random() < settings.obstacleChance * delta * speedMultiplier) {
     obstacles.push({
       x: canvas.width + 20,
       y: ground - 58,
@@ -122,13 +125,13 @@ function update(delta) {
   }
 
   fruits.forEach((fruit) => {
-    fruit.x -= speed * delta;
+    fruit.x -= speed * speedMultiplier * delta;
   });
   fastFoods.forEach((food) => {
-    food.x -= speed * delta;
+    food.x -= speed * speedMultiplier * delta;
   });
   obstacles.forEach((obstacle) => {
-    obstacle.x -= speed * delta;
+    obstacle.x -= speed * speedMultiplier * delta;
   });
 
   fruits = fruits.filter((fruit) => {
@@ -161,7 +164,7 @@ function update(delta) {
     return obstacle.x > -50;
   });
 
-  speed += 0.002 * delta;
+  speed += 0.002 * delta * speedMultiplier;
 }
 
 function hits(a, b) {
